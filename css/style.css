@@ -225,14 +225,6 @@ img, svg { display: block; }
 
 /* SKILLS */
 .skills-container { width: min(calc(100% - clamp(30px, 6vw, 56px)), var(--container)); }
-.skills-lead {
-  max-width: 66ch;
-  margin: -12px 0 34px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
-  font-weight: 700;
-}
 .skills-group + .skills-group { margin-top: 42px; }
 .skills-group-heading {
   display: flex;
@@ -279,6 +271,7 @@ img, svg { display: block; }
 .skill-logo-mini { position: absolute; width: 20px; height: 20px; top: 13px; right: 13px; object-fit: contain; }
 .skill-card h3 { font-size: 11px; line-height: 1.2; font-weight: 900; }
 .skill-card-core h3 { font-size: 12px; }
+.skill-detail { color: var(--muted); font-size: 11px; font-weight: 700; }
 .bg-silver{background:#f1eef8}.bg-cyan{background:#aee9f6}.bg-mint{background:#bceecf}.bg-aqua{background:#aee8e2}.bg-coral{background:#ffc0b1}.bg-rose{background:#ffc1d8}.bg-purple{background:#cdbbff}.bg-blush{background:#ffd1e1}.bg-sky{background:#acd9ff}.bg-peach{background:#ffd2a3}.bg-lightblue{background:#b9dcff}.bg-yellow{background:#ffe58a}.bg-green{background:#bfea9e}.bg-sand{background:#ffe0b2}
 
 
@@ -310,6 +303,7 @@ img, svg { display: block; }
 .card-link-live:hover, .card-link-live:focus-visible { background:var(--pink); color:var(--ink); }
 .portfolio-intro { margin:0 0 28px; }
 .portfolio-role { margin:0; font-size:clamp(24px,3.2vw,40px); line-height:1.06; font-weight:900; letter-spacing:-.04em; }
+.portfolio-specialty { display: block; margin-top: 6px; font-size: clamp(16px, 2vw, 24px); letter-spacing: -.02em; line-height: 1.25; }
 .portfolio-pitch { max-width:62ch; margin:9px 0 18px; font-size:15px; line-height:1.55; }
 .portfolio-actions { display:flex; flex-wrap:wrap; gap:10px; }
 .intro-cta { min-height:44px; display:inline-flex; align-items:center; justify-content:center; border:var(--border); padding:8px 13px; font-size:11px; font-weight:900; box-shadow:3px 3px 0 var(--ink); }
@@ -586,7 +580,8 @@ img, svg { display: block; }
 .preview-placeholder small { font-size: 9px; color: var(--muted); }
 
 /* EXPERIENCE */
-.experience-heading { margin-bottom: 46px; }
+.experience-heading { margin-bottom: 30px; }
+.experience-group + .experience-group { margin-top: clamp(28px, 4vw, 48px); }
 .timeline { position: relative; display: grid; gap: 30px; }
 .timeline::before { content: ''; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 4px; background: var(--ink); }
 .timeline-item { position: relative; display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 20px; align-items: stretch; }
@@ -594,25 +589,30 @@ img, svg { display: block; }
 .timeline-marker { width: 52px; height: 52px; display: grid; place-items: center; border: var(--border); background: #fff; font-size: 11px; font-weight: 900; box-shadow: 4px 4px 0 var(--ink); }
 .timeline-item:nth-child(1) .timeline-marker { background: var(--lavender); }
 .timeline-item:nth-child(2) .timeline-marker { background: var(--aqua); }
-.timeline-item:nth-child(3) .timeline-marker { background: var(--coral); }
 .timeline-card { overflow: hidden; padding: 0; background: #fff; box-shadow: 6px 6px 0 var(--ink); transition: transform .22s ease, box-shadow .22s ease; }
 .timeline-card:hover { transform: translate(-3px,-3px); box-shadow: 10px 10px 0 var(--ink); }
-.timeline-banner { min-height: 132px; padding: 24px 26px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: start; border-bottom: var(--border); }
+.timeline-banner { padding: 24px 26px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: start; border-bottom: var(--border); }
 .timeline-lilac .timeline-banner { background: var(--lavender); }
 .timeline-mint .timeline-banner { background: var(--aqua); }
-.timeline-peach .timeline-banner { background: var(--coral); }
-.timeline-kicker { font-size: 8.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 7px; }
-.timeline-card h3 { font-size: clamp(20px,2.2vw,29px); line-height: 1.05; margin-bottom: 7px; }
+.timeline-card h4 { font-size: clamp(20px,2.2vw,29px); line-height: 1.1; margin: 0 0 7px; }
 .timeline-company { font-size: 13px; font-weight: 800; }
 .timeline-badges { display: grid; justify-items: end; gap: 8px; }
-.timeline-badges span, .timeline-badges b { display: inline-flex; min-height: 32px; align-items: center; padding: 6px 11px; border: var(--border); background: #fff; font-size: 8.5px; font-weight: 900; letter-spacing: .07em; }
+.timeline-badges span, .timeline-badges b { display: inline-flex; min-height: 32px; align-items: center; padding: 6px 11px; border: var(--border); background: #fff; font-size: .75rem; font-weight: 900; }
 .timeline-badges b { color: #fff; background: var(--ink); }
 .timeline-body { padding: 24px 26px; background: #fffdf9; }
 .experience-points { list-style: none; display: grid; gap: 13px; }
-.experience-points li { position: relative; padding-left: 25px; font-size: 13px; line-height: 1.72; }
+.experience-points li { position: relative; padding-left: 25px; font-size: .9375rem; line-height: 1.6; }
 .experience-points li::before { content: ''; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border: var(--border); background: var(--pink); }
 .timeline-item:nth-child(2) .experience-points li::before { background: var(--aqua); }
-.timeline-item:nth-child(3) .experience-points li::before { background: var(--coral); }
+.experience-skills { margin: 16px 0 0; }
+.experience-skills span { font-size: .75rem; }
+.experience-project-link { display: inline-block; margin-top: 14px; font-size: .875rem; font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+.volunteer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.volunteer-card { padding: 14px 16px; border: var(--border); background: #fffdf9; box-shadow: 3px 3px 0 var(--ink); }
+.volunteer-card h4 { margin: 0 0 4px; font-size: 1rem; line-height: 1.25; }
+.volunteer-card p { margin: 0; font-size: .875rem; line-height: 1.5; }
+.volunteer-card .volunteer-period, .volunteer-card .volunteer-details { color: var(--muted); font-size: .8125rem; font-weight: 800; }
+.volunteer-card .volunteer-details { margin-bottom: 6px; }
 
 /* CERTIFICATES */
 .certificate-grid {
@@ -1243,7 +1243,6 @@ body.pdf-viewer-open {
   .about-cards, .projects-grid, .certificate-grid { grid-template-columns: 1fr; }
   .quick-info { grid-template-columns: 1fr; }
   .feature-card { min-height: 176px; }
-  .skills-lead { margin-top: -8px; }
   .skills-group + .skills-group { margin-top: 34px; }
   .skills-group-heading { display: block; }
   .skills-group-heading p { margin-top: 8px; text-align: left; }
@@ -1301,10 +1300,10 @@ body.pdf-viewer-open {
   .timeline-item { grid-template-columns: 44px minmax(0,1fr); gap: 11px; }
   .timeline-marker { width: 40px; height: 40px; box-shadow: 3px 3px 0 var(--ink); }
   .timeline-rail { padding-top: 16px; }
-  .timeline-banner { grid-template-columns: 1fr; min-height: 0; padding: 19px; gap: 15px; }
-  .timeline-badges { justify-items: start; grid-auto-flow: column; justify-content: start; }
+  .timeline-banner { grid-template-columns: 1fr; padding: 19px; gap: 12px; }
+  .timeline-badges { display: flex; flex-wrap: wrap; }
   .timeline-body { padding: 19px; }
-  .experience-points li { font-size: 12.5px; }
+  .volunteer-grid { grid-template-columns: 1fr; }
   .certificate-card {
     min-height: 0;
     grid-template-columns: 1fr;
@@ -1386,7 +1385,6 @@ body.pdf-viewer-open {
   .timeline-item { grid-template-columns: 36px minmax(0,1fr); }
   .timeline::before { left: 17px; }
   .timeline-marker { width: 34px; height: 34px; font-size: 9px; }
-  .timeline-badges { grid-auto-flow: row; }
   .contact-panel::before { width: 20px; height: 20px; right: 14px; top: 14px; }
   .lightbox { grid-template-columns: 1fr; }
   .lightbox-stage { grid-column: 1; grid-row: 1; width: 100%; }
